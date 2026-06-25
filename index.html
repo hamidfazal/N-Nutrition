@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition in CKD | Dr. Hamid Fazal's Clinical Nephrology Series</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: #f5f9fc;
+            color: #1a2a3a;
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(145deg, #0b2a4a 0%, #1a4a6e 100%);
+            color: #ffffff;
+            padding: 60px 20px 50px;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(10, 40, 70, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-series {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #7fb9e0;
+            font-weight: 400;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 18px 0 12px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+        }
+        .hero-tagline {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: #cde0f0;
+            max-width: 700px;
+            margin: 0 auto 6px;
+            opacity: 0.9;
+        }
+        .hero-topic {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-size: 1.0rem;
+            font-weight: 400;
+            color: #e8f2fa;
+            margin-top: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== AUTHOR CARD ===== */
+        .author-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 30px;
+            margin: -24px auto 36px;
+            max-width: 940px;
+            box-shadow: 0 8px 40px rgba(10, 40, 70, 0.10);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: flex-start;
+            border: 1px solid rgba(200, 220, 240, 0.35);
+            position: relative;
+            z-index: 5;
+        }
+        .author-avatar {
+            flex: 0 0 120px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #e6f0f8;
+            box-shadow: 0 4px 16px rgba(0, 40, 80, 0.10);
+            background: #eef4f9;
+            flex-shrink: 0;
+        }
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .author-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .author-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2a4a;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+        .author-credentials {
+            font-size: 0.95rem;
+            color: #3a6a8a;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .author-bio {
+            font-size: 0.95rem;
+            color: #2a4a5a;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .author-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .badge {
+            background: #e8f0f8;
+            color: #1a4a6e;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border: 1px solid rgba(60, 120, 180, 0.12);
+            transition: all 0.2s;
+        }
+        .badge:hover {
+            background: #d4e6f4;
+            border-color: #7fb9e0;
+        }
+        .author-quote {
+            font-style: italic;
+            color: #3a6a8a;
+            font-size: 0.95rem;
+            border-left: 4px solid #7fb9e0;
+            padding-left: 16px;
+            margin-top: 4px;
+            opacity: 0.85;
+        }
+
+        /* ===== SECTION HEADINGS ===== */
+        .section-title {
+            font-size: 2.0rem;
+            font-weight: 700;
+            color: #0b2a4a;
+            margin: 48px 0 20px;
+            letter-spacing: -0.4px;
+            border-bottom: 3px solid #dce8f2;
+            padding-bottom: 10px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: #1a6a9e;
+            border-radius: 4px;
+        }
+        .section-title-sub {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a4a6e;
+            margin: 32px 0 14px;
+        }
+        .section-title-mini {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a4a6e;
+            margin: 24px 0 10px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(10, 40, 70, 0.06);
+            border: 1px solid rgba(200, 220, 240, 0.30);
+            transition: box-shadow 0.25s, transform 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 32px rgba(10, 40, 70, 0.09);
+            transform: translateY(-2px);
+        }
+        .card-soft {
+            background: #f8fcff;
+            border-color: rgba(180, 210, 235, 0.25);
+        }
+
+        /* ===== PEARL CARDS ===== */
+        .pearl {
+            background: #eaf4fb;
+            border-left: 6px solid #1a6a9e;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+            box-shadow: 0 2px 12px rgba(20, 80, 140, 0.06);
+        }
+        .pearl-title {
+            font-weight: 700;
+            color: #0b2a4a;
+            font-size: 1.0rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pearl-title::before {
+            content: '💎';
+            font-size: 1.2rem;
+        }
+
+        /* ===== HIGHLIGHT BOXES ===== */
+        .highlight-box {
+            background: #f0f7fe;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 24px 0;
+            border: 1px solid #cadeee;
+            box-shadow: 0 2px 8px rgba(20, 80, 140, 0.04);
+        }
+        .highlight-box.warning {
+            background: #fef9f0;
+            border-color: #f0d8b0;
+        }
+        .highlight-box.danger {
+            background: #fef0f0;
+            border-color: #e8c0c0;
+        }
+        .highlight-box.success {
+            background: #edf7f0;
+            border-color: #b0d8c0;
+        }
+        .highlight-box h4 {
+            font-size: 1.05rem;
+            color: #0b2a4a;
+            margin-bottom: 6px;
+        }
+
+        /* ===== TABLES ===== */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0 24px;
+            border-radius: 14px;
+            border: 1px solid #e0ecf4;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: #ffffff;
+            min-width: 480px;
+        }
+        thead {
+            background: #e4eef8;
+        }
+        th {
+            text-align: left;
+            padding: 13px 16px;
+            font-weight: 600;
+            color: #0b2a4a;
+            border-bottom: 2px solid #c8dce8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8f0f6;
+            color: #1a3a4a;
+            vertical-align: top;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background: #f6faff;
+        }
+
+        /* ===== ALGORITHM STEPS ===== */
+        .algorithm {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 20px 0 24px;
+            padding: 16px 20px;
+            background: #f6faff;
+            border-radius: 18px;
+            border: 1px solid #dce8f2;
+        }
+        .algo-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 16px;
+            background: #ffffff;
+            border-radius: 12px;
+            border-left: 5px solid #1a6a9e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .algo-step .num {
+            font-weight: 700;
+            color: #1a6a9e;
+            background: #e4eef8;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+        .algo-step .content {
+            flex: 1;
+        }
+        .algo-step .content strong {
+            color: #0b2a4a;
+        }
+
+        /* ===== PITFALLS ===== */
+        .pitfalls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0 20px;
+        }
+        .pitfall-item {
+            background: #fef9f5;
+            border-radius: 14px;
+            padding: 16px 20px;
+            border-left: 4px solid #d48a6a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+        .pitfall-item strong {
+            color: #8a4a2a;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* ===== EMERGENCY BOX ===== */
+        .emergency-box {
+            background: #fdf2f2;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 24px 0;
+            border: 1px solid #ecc8c8;
+            border-left: 6px solid #c04040;
+        }
+        .emergency-box h4 {
+            color: #a03030;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        /* ===== TAKE-HOME ===== */
+        .take-home {
+            background: #e8f3fa;
+            border-radius: 18px;
+            padding: 24px 28px;
+            margin: 32px 0;
+            border: 1px solid #b8d4e8;
+            box-shadow: 0 4px 16px rgba(20, 80, 140, 0.06);
+        }
+        .take-home h3 {
+            color: #0b2a4a;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .take-home h3::before {
+            content: '📋';
+        }
+        .take-home ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+        }
+        .take-home ul li {
+            padding: 6px 0 6px 28px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #0a2a3a;
+        }
+        .take-home ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1a7a4a;
+            font-weight: 700;
+        }
+
+        /* ===== REFERENCES ===== */
+        .ref-card {
+            background: #f8fcff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            border: 1px solid #dce8f2;
+            margin: 20px 0;
+        }
+        .ref-card ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+        .ref-card ul li {
+            padding: 4px 0 4px 24px;
+            position: relative;
+            border-bottom: 1px solid #ecf2f8;
+            line-height: 1.5;
+        }
+        .ref-card ul li:last-child {
+            border-bottom: none;
+        }
+        .ref-card ul li::before {
+            content: '📄';
+            position: absolute;
+            left: 0;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0b2a4a;
+            color: #cde0f0;
+            padding: 36px 20px 28px;
+            margin-top: 48px;
+            border-radius: 40px 40px 0 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .footer strong {
+            color: #ffffff;
+        }
+        .footer-brand {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+        .footer-tagline {
+            opacity: 0.7;
+            font-weight: 300;
+            font-size: 0.85rem;
+        }
+
+        /* ===== MISC ===== */
+        .text-muted {
+            color: #5a7a8a;
+            font-size: 0.9rem;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .gap-4 {
+            gap: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero-tagline {
+                font-size: 0.95rem;
+            }
+            .hero-topic {
+                font-size: 0.8rem;
+                padding: 6px 18px;
+            }
+            .author-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 24px 18px;
+                gap: 16px;
+            }
+            .author-avatar {
+                flex: 0 0 100px;
+                width: 100px;
+                height: 100px;
+            }
+            .author-info {
+                text-align: center;
+            }
+            .author-badges {
+                justify-content: center;
+            }
+            .author-quote {
+                text-align: left;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .section-title-sub {
+                font-size: 1.25rem;
+            }
+            .pitfalls-grid {
+                grid-template-columns: 1fr;
+            }
+            .take-home ul {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 18px 16px;
+            }
+            .algorithm {
+                padding: 12px 12px;
+            }
+            .algo-step {
+                padding: 10px 12px;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            table {
+                font-size: 0.82rem;
+                min-width: 360px;
+            }
+            th,
+            td {
+                padding: 8px 10px;
+            }
+            .footer {
+                border-radius: 28px 28px 0 0;
+                padding: 28px 16px 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 14px 36px;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .author-card {
+                padding: 18px 14px;
+                margin-top: -16px;
+            }
+            .author-avatar {
+                flex: 0 0 80px;
+                width: 80px;
+                height: 80px;
+            }
+            .author-name {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .container {
+                padding: 0 12px;
+            }
+            .pearl {
+                padding: 14px 16px;
+            }
+            .highlight-box {
+                padding: 14px 16px;
+            }
+            .emergency-box {
+                padding: 14px 16px;
+            }
+        }
+
+        /* print-friendly */
+        @media print {
+            .hero {
+                background: #0b2a4a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge {
+                background: #e8f0f8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .card,
+            .author-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            .pearl,
+            .highlight-box,
+            .emergency-box,
+            .take-home {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-series">Clinical Nephrology &amp; Kidney Medicine Series</div>
+            <h1>Nutrition in CKD</h1>
+            <p class="hero-tagline">Understanding Kidney Disease Through Clinical Reasoning, Evidence, and Compassionate Care</p>
+            <span class="hero-topic">Dr. Hamid Fazal &bull; Nephrology Teaching Series</span>
+        </div>
+    </header>
+
+    <!-- ===== AUTHOR CARD ===== -->
+    <div class="container">
+        <div class="author-card">
+            <div class="author-avatar">
+                <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" loading="lazy">
+            </div>
+            <div class="author-info">
+                <div class="author-name">Dr. Hamid Fazal</div>
+                <div class="author-credentials">MBBS, MD, ECFMG Certified, PGD (Nutrition)</div>
+                <div class="author-badges">
+                    <span class="badge">Internal Medicine</span>
+                    <span class="badge">Nephrology</span>
+                    <span class="badge">Kidney Medicine</span>
+                    <span class="badge">CKD &amp; Dialysis Care</span>
+                    <span class="badge">Clinical Nutrition</span>
+                    <span class="badge">Clinical Reasoning</span>
+                    <span class="badge">Medical Education</span>
+                    <span class="badge">Evidence-Based Medicine</span>
+                    <span class="badge">Patient-Centered Care</span>
+                </div>
+                <p class="author-bio">
+                    Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Nephrology, Chronic Kidney Disease, Dialysis Care, Clinical Nutrition, Neuropsychiatry, Cognitive Aging, Dementia, Community Mental Health, and Medical Education. His educational philosophy emphasizes bedside medicine, clinical reasoning, evidence-based practice, and compassionate patient-centered care. Through this series, he aims to bridge theoretical knowledge with real-world clinical medicine, helping learners understand not only what clinicians do, but why they make specific diagnostic and therapeutic decisions.
+                </p>
+                <div class="author-quote">
+                    &ldquo;Understanding kidney disease through clinical reasoning, evidence, and compassionate care.&rdquo;
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LEARNING OBJECTIVES ===== -->
+        <div class="card">
+            <h2 class="section-title" style="margin-top:0; border-bottom-color:#dce8f2;">Learning Objectives</h2>
+            <ul style="padding-left:22px; font-size:0.98rem; color:#1a3a4a; line-height:1.8;">
+                <li>Understand the pathophysiology of protein-energy wasting (PEW) and malnutrition in CKD.</li>
+                <li>Recognize the clinical and biochemical features of nutritional decline in kidney disease.</li>
+                <li>Apply evidence-based dietary recommendations across the spectrum of CKD, including dialysis.</li>
+                <li>Interpret nutritional assessment tools and laboratory parameters to guide management.</li>
+                <li>Develop practical strategies for sodium, potassium, phosphorus, and fluid management.</li>
+                <li>Identify common pitfalls and clinical pearls in the nutritional care of CKD patients.</li>
+            </ul>
+        </div>
+
+        <!-- ===== 1. CLINICAL INTRODUCTION ===== -->
+        <h2 class="section-title">1. Clinical Introduction</h2>
+
+        <div class="card">
+            <h3 class="section-title-sub">The Clinical Scenario</h3>
+            <p style="font-size:1.0rem; color:#1a3a4a;">
+                <em>Mrs. A, a 62-year-old woman with stage 4 CKD (eGFR 22 mL/min/1.73m²) due to hypertensive nephrosclerosis, presents to your outpatient clinic. She complains of progressive fatigue, loss of appetite, and unintentional weight loss of 5 kg over the past 6 months. Her serum albumin is 3.1 g/dL, and her BMI has dropped from 26 to 23 kg/m². She is on lisinopril, furosemide, and calcium carbonate. Her diet consists of rice, bread, and some vegetables—she has cut back on meat because she heard protein is "bad for kidneys." Her family is concerned she is "wasting away."</em>
+            </p>
+            <p style="margin-top:14px;">
+                This is a classic presentation of <strong>protein-energy wasting (PEW)</strong> in advanced CKD—a condition that is both under-recognized and under-treated. As nephrologists, we often focus on preserving kidney function, but we must remember that <strong>patients live with their kidneys, not for them.</strong> Nutritional status is a powerful predictor of morbidity, mortality, and quality of life in CKD. In this article, we will explore the <strong>why, what, and how</strong> of nutrition in CKD—from physiology to bedside management.
+            </p>
+        </div>
+
+        <!-- ===== 2. RENAL PHYSIOLOGY REVIEW ===== -->
+        <h2 class="section-title">2. Renal Physiology Review: Nutrition &amp; Kidney Function</h2>
+
+        <div class="card">
+            <p>
+                To understand why nutrition matters in CKD, we must revisit some fundamental renal physiology. The kidney is not just a filter—it is a <strong>metabolic powerhouse</strong> that regulates amino acid metabolism, acid-base balance, and hormonal axes that govern muscle mass and energy homeostasis.
+            </p>
+            <ul style="padding-left:22px; margin-top:12px; line-height:1.8;">
+                <li><strong>Protein metabolism:</strong> The kidney is responsible for the deamination of glutamine and the production of ammonia, which buffers acids. In CKD, the kidney's ability to excrete acid is impaired, leading to metabolic acidosis—a potent driver of muscle catabolism.</li>
+                <li><strong>Insulin and growth hormone resistance:</strong> Uremic toxins interfere with insulin signaling and GH action, promoting insulin resistance and reducing anabolic drive.</li>
+                <li><strong>Inflammation:</strong> Chronic inflammation in CKD (driven by oxidative stress, uremic toxins, and volume overload) activates the ubiquitin-proteasome system, accelerating muscle protein breakdown.</li>
+                <li><strong>Anorexia:</strong> Uremic toxins, inflammatory cytokines (TNF-α, IL-6), and altered leptin signaling suppress appetite, leading to reduced caloric intake.</li>
+                <li><strong>Vitamin D and calcium-phosphorus metabolism:</strong> CKD disrupts the 1α-hydroxylation of 25-hydroxyvitamin D, leading to secondary hyperparathyroidism and bone disease, which further affects nutrition and musculoskeletal health.</li>
+            </ul>
+            <div class="highlight-box" style="margin-top:16px;">
+                <h4>🔬 Clinical Takeaway</h4>
+                <p style="margin:0;">
+                    The kidney is central to metabolic homeostasis. As GFR declines, the body enters a <strong>catabolic state</strong> driven by acidosis, inflammation, hormonal resistance, and reduced intake. Nutritional intervention is not just supportive—it is <strong>pathophysiology-directed therapy.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 3. EPIDEMIOLOGY ===== -->
+        <h2 class="section-title">3. Epidemiology &amp; Risk Factors</h2>
+
+        <div class="card">
+            <p>
+                Malnutrition and PEW are highly prevalent in CKD, yet they remain underdiagnosed. The prevalence varies by CKD stage and treatment modality:
+            </p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CKD Stage</th>
+                            <th>Prevalence of PEW</th>
+                            <th>Key Risk Factors</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stage 1–2</td>
+                            <td>~5–10%</td>
+                            <td>Diabetes, obesity, inflammation</td>
+                        </tr>
+                        <tr>
+                            <td>Stage 3</td>
+                            <td>~15–25%</td>
+                            <td>Metabolic acidosis, anorexia, protein restriction</td>
+                        </tr>
+                        <tr>
+                            <td>Stage 4–5 (non-dialysis)</td>
+                            <td>~30–40%</td>
+                            <td>Uremic toxins, inflammation, dietary restrictions</td>
+                        </tr>
+                        <tr>
+                            <td>Hemodialysis</td>
+                            <td>~40–55%</td>
+                            <td>Intradialytic catabolism, dietary restrictions, depression</td>
+                        </tr>
+                        <tr>
+                            <td>Peritoneal dialysis</td>
+                            <td>~30–45%</td>
+                            <td>Protein losses in dialysate, glucose absorption</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top:8px;">
+                <strong>Key risk factors</strong> for PEW in CKD include: advanced age, diabetes, inflammation (elevated CRP, IL-6), metabolic acidosis, volume overload, depression, low dietary intake, and inadequate dialysis.
+            </p>
+        </div>
+
+        <!-- ===== 4. PATHOPHYSIOLOGY ===== -->
+        <h2 class="section-title">4. Pathophysiology of Protein-Energy Wasting</h2>
+
+        <div class="card">
+            <p>
+                PEW is a state of <strong>depleted protein and energy stores</strong> that occurs in CKD due to a combination of reduced intake, increased catabolism, and metabolic derangements. It is distinct from starvation—it is a <strong>disease-driven wasting syndrome.</strong>
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0;">
+                <div style="background:#f0f7fe; border-radius:14px; padding:16px 18px;">
+                    <strong style="color:#0b2a4a;">↓ Intake</strong>
+                    <ul style="padding-left:18px; margin-top:4px; font-size:0.92rem;">
+                        <li>Uremic anorexia</li>
+                        <li>Dietary restrictions (protein, potassium, phosphorus)</li>
+                        <li>Altered taste (metallic, uremic)</li>
+                        <li>Nausea, early satiety</li>
+                    </ul>
+                </div>
+                <div style="background:#f0f7fe; border-radius:14px; padding:16px 18px;">
+                    <strong style="color:#0b2a4a;">↑ Catabolism</strong>
+                    <ul style="padding-left:18px; margin-top:4px; font-size:0.92rem;">
+                        <li>Metabolic acidosis → muscle breakdown</li>
+                        <li>Inflammation (IL-6, TNF-α, CRP)</li>
+                        <li>Insulin resistance</li>
+                        <li>Uremic toxins (indoxyl sulfate, p-cresol)</li>
+                    </ul>
+                </div>
+                <div style="background:#f0f7fe; border-radius:14px; padding:16px 18px;">
+                    <strong style="color:#0b2a4a;">Hormonal changes</strong>
+                    <ul style="padding-left:18px; margin-top:4px; font-size:0.92rem;">
+                        <li>↓ Testosterone, ↓ IGF-1</li>
+                        <li>↑ Cortisol, ↑ PTH</li>
+                        <li>Leptin resistance</li>
+                    </ul>
+                </div>
+                <div style="background:#f0f7fe; border-radius:14px; padding:16px 18px;">
+                    <strong style="color:#0b2a4a;">Losses</strong>
+                    <ul style="padding-left:18px; margin-top:4px; font-size:0.92rem;">
+                        <li>Proteinuria (nephrotic range)</li>
+                        <li>Dialysate protein/amino acid losses</li>
+                        <li>GI blood loss</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box danger" style="margin-top:8px;">
+                <h4>⚠️ The Vicious Cycle</h4>
+                <p style="margin:0;">
+                    Malnutrition → muscle wasting → reduced physical function → depression → further anorexia → worsening malnutrition. <strong>Break this cycle early.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 5. CLINICAL PRESENTATION ===== -->
+        <h2 class="section-title">5. Clinical Presentation</h2>
+
+        <div class="card">
+            <h3 class="section-title-sub">History &amp; Symptoms</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Anorexia:</strong> Loss of appetite, early satiety, food aversions (especially meat).</li>
+                <li><strong>Weight loss:</strong> Unintentional, often progressive over months.</li>
+                <li><strong>Fatigue and weakness:</strong> Reduced muscle strength, difficulty climbing stairs.</li>
+                <li><strong>GI symptoms:</strong> Nausea, vomiting, constipation or diarrhea, metallic taste.</li>
+                <li><strong>Depression and apathy:</strong> Common and often overlooked.</li>
+                <li><strong>Dietary history:</strong> Ask specifically about protein, fruit, vegetable, and fluid intake.</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Physical Examination Findings</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>BMI:</strong> Low or declining; also look for triceps skinfold and mid-arm muscle circumference.</li>
+                <li><strong>Muscle wasting:</strong> Temporal wasting, loss of thenar eminence, thin extremities.</li>
+                <li><strong>Edema:</strong> Volume overload may mask weight loss; assess for "dry weight" changes.</li>
+                <li><strong>Skin changes:</strong> Xerosis, pallor, bruising (vitamin K deficiency).</li>
+                <li><strong>Mental status:</strong> Lethargy, cognitive slowing—may indicate uremic encephalopathy.</li>
+                <li><strong>Signs of specific deficiencies:</strong> Cheilosis (B-vitamins), glossitis, peripheral neuropathy.</li>
+            </ul>
+            <div class="pearl">
+                <div class="pearl-title">Bedside Clue</div>
+                <p style="margin:4px 0 0;">
+                    <strong>Loss of muscle mass in the thenar eminence and temporal region</strong> is a reliable bedside sign of protein-energy wasting. If you see this, start a nutritional assessment—<em>don't wait for labs.</em>
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 6. CLINICAL REASONING ===== -->
+        <h2 class="section-title">6. Clinical Reasoning: Thinking Through the Case</h2>
+
+        <div class="card">
+            <p>
+                Let's return to Mrs. A. She has stage 4 CKD, fatigue, weight loss, and a low albumin. How do we think about this?
+            </p>
+            <div style="background:#f6faff; border-radius:14px; padding:16px 20px; margin:14px 0;">
+                <p style="margin:0; font-style:italic;">
+                    "The albumin is low—but is it a <strong>marker of nutrition or inflammation?</strong> In CKD, albumin is a negative acute-phase reactant. A low albumin may reflect inflammation (which drives catabolism) more than protein intake alone. We must look at the whole picture: <strong>trending weight, muscle mass, dietary intake, and inflammatory markers</strong> like CRP. This is not just about giving protein—it's about <strong>addressing the drivers of catabolism.</strong>"
+                </p>
+            </div>
+            <p style="margin-top:12px;">
+                <strong>Why does Mrs. A have anorexia?</strong> Uremic toxins accumulate, cytokines rise, and leptin signaling becomes dysregulated—all suppress appetite. <strong>Why is she losing muscle?</strong> Metabolic acidosis activates the ubiquitin-proteasome pathway, breaking down muscle protein. <strong>Why is she fatigued?</strong> Reduced muscle mass, anemia of CKD, and possibly depression.
+            </p>
+            <div class="highlight-box warning" style="margin-top:12px;">
+                <h4>🧠 Cognitive Trap</h4>
+                <p style="margin:0;">
+                    <strong>Do not dismiss weight loss as "just uremic anorexia."</strong> Always screen for reversible causes: depression, medication side effects, gastroparesis, dental issues, and socioeconomic barriers to food access.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 7. DIFFERENTIAL DIAGNOSIS ===== -->
+        <h2 class="section-title">7. Differential Diagnosis of Weight Loss in CKD</h2>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cause</th>
+                            <th>Distinguishing Features</th>
+                            <th>Workup</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>PEW / Malnutrition</strong></td>
+                            <td>Low BMI, low albumin, low protein intake, muscle wasting</td>
+                            <td>Dietary recall, SGA, CRP, albumin, prealbumin</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Depression</strong></td>
+                            <td>Anhedonia, sleep disturbance, social withdrawal</td>
+                            <td>PHQ-9, psychiatric evaluation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Malignancy</strong></td>
+                            <td>Night sweats, persistent pain, unexplained mass, elevated LDH</td>
+                            <td>Imaging, tumor markers, age-appropriate cancer screening</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Infection</strong></td>
+                            <td>Fever, leukocytosis, focal symptoms (e.g., urinary, respiratory)</td>
+                            <td>Blood cultures, urinalysis, chest X-ray</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GI disease</strong></td>
+                            <td>Nausea, vomiting, diarrhea, dysphagia, abdominal pain</td>
+                            <td>Endoscopy, stool studies, abdominal imaging</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Medication effect</strong></td>
+                            <td>Temporal association with drug initiation or dose change</td>
+                            <td>Medication review, trial of drug holiday (if safe)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hyperthyroidism</strong></td>
+                            <td>Tachycardia, tremors, heat intolerance, elevated T3/T4</td>
+                            <td>TSH, free T4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== 8. DIAGNOSTIC APPROACH ===== -->
+        <h2 class="section-title">8. Diagnostic Approach to Nutritional Assessment</h2>
+
+        <div class="card">
+            <h3 class="section-title-sub">Nutritional Screening Tools</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Subjective Global Assessment (SGA):</strong> Validated tool incorporating history and physical exam. Grades A (well-nourished), B (moderate malnutrition), C (severe malnutrition).</li>
+                <li><strong>Malnutrition-Inflammation Score (MIS):</strong> Specifically for dialysis patients; includes BMI, albumin, comorbidity, and dietary intake.</li>
+                <li><strong>Geriatric Nutritional Risk Index (GNRI):</strong> Uses albumin and weight/ideal weight ratio.</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:20px;">Laboratory Investigations</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Clinical Significance</th>
+                            <th>Target Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Serum albumin</strong></td>
+                            <td>Negative acute-phase reactant; reflects inflammation + nutrition</td>
+                            <td>&gt;3.5 g/dL (non-dialysis), &gt;3.8 g/dL (dialysis)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prealbumin (transthyretin)</strong></td>
+                            <td>Shorter half-life (2 days); more sensitive to recent intake</td>
+                            <td>&gt;15 mg/dL</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CRP</strong></td>
+                            <td>Elevated in inflammation; interpret albumin in context</td>
+                            <td>&lt;5 mg/L</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BMI</strong></td>
+                            <td>Simple measure; but may be confounded by volume overload</td>
+                            <td>23–30 kg/m² (higher targets in dialysis)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Serum creatinine</strong></td>
+                            <td>Reflects muscle mass; low levels suggest wasting</td>
+                            <td>Trend over time</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bicarbonate</strong></td>
+                            <td>Metabolic acidosis drives catabolism</td>
+                            <td>&gt;22 mEq/L</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phosphorus</strong></td>
+                            <td>May be low in malnutrition, high in bone disease</td>
+                            <td>Individualized</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pearl" style="margin-top:16px;">
+                <div class="pearl-title">Clinical Pearl</div>
+                <p style="margin:4px 0 0;">
+                    <strong>Albumin is a marker of inflammation, not nutrition.</strong> In a CKD patient with a low albumin and a normal or elevated CRP, the priority is to <strong>treat the inflammation</strong> (e.g., infection, volume overload, poor dialysis adequacy) before assuming protein intake is the primary issue.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 9. SEVERITY ASSESSMENT ===== -->
+        <h2 class="section-title">9. Severity Assessment &amp; Risk Stratification</h2>
+
+        <div class="card">
+            <p>
+                The <strong>International Society of Renal Nutrition and Metabolism (ISRNM)</strong> criteria for PEW require at least <strong>3 out of 4</strong> categories:
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0;">
+                <div style="background:#f0f7fe; border-radius:12px; padding:14px 16px;">
+                    <strong>1. Biochemical</strong>
+                    <ul style="padding-left:18px; margin:4px 0 0; font-size:0.9rem;">
+                        <li>Albumin &lt;3.8 g/dL</li>
+                        <li>Prealbumin &lt;15 mg/dL</li>
+                        <li>Cholesterol &lt;100 mg/dL</li>
+                    </ul>
+                </div>
+                <div style="background:#f0f7fe; border-radius:12px; padding:14px 16px;">
+                    <strong>2. Body composition</strong>
+                    <ul style="padding-left:18px; margin:4px 0 0; font-size:0.9rem;">
+                        <li>BMI &lt;23 kg/m²</li>
+                        <li>Unintentional weight loss &gt;5% in 3 months</li>
+                        <li>Reduced mid-arm muscle circumference</li>
+                    </ul>
+                </div>
+                <div style="background:#f0f7fe; border-radius:12px; padding:14px 16px;">
+                    <strong>3. Dietary intake</strong>
+                    <ul style="padding-left:18px; margin:4px 0 0; font-size:0.9rem;">
+                        <li>Protein intake &lt;0.8 g/kg/day</li>
+                        <li>Energy intake &lt;25 kcal/kg/day</li>
+                    </ul>
+                </div>
+                <div style="background:#f0f7fe; border-radius:12px; padding:14px 16px;">
+                    <strong>4. Physical function</strong>
+                    <ul style="padding-left:18px; margin:4px 0 0; font-size:0.9rem;">
+                        <li>Reduced handgrip strength</li>
+                        <li>Reduced walking speed</li>
+                        <li>Frailty phenotype</li>
+                    </ul>
+                </div>
+            </div>
+            <p>
+                <strong>Risk stratification:</strong> Patients with PEW have a <strong>2- to 3-fold higher risk of mortality</strong> compared to well-nourished CKD patients. In dialysis, PEW is one of the strongest predictors of adverse outcomes.
+            </p>
+        </div>
+
+        <!-- ===== 10. MANAGEMENT APPROACH ===== -->
+        <h2 class="section-title">10. Management Approach</h2>
+
+        <div class="card">
+            <h3 class="section-title-sub">General Principles</h3>
+            <p>
+                Nutritional management in CKD must be <strong>individualized</strong> and <strong>dynamic</strong>, adjusting as kidney function and clinical status change. The goals are:
+            </p>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li>Maintain or improve nutritional status</li>
+                <li>Slow CKD progression</li>
+                <li>Minimize uremic toxicity</li>
+                <li>Manage electrolyte and mineral disturbances</li>
+                <li>Improve quality of life and functional outcomes</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Protein Intake</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Population</th>
+                            <th>Recommended Protein Intake</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CKD stage 1–2 (non-diabetic)</td>
+                            <td>0.8–1.0 g/kg/day</td>
+                            <td>No restriction unless progressive</td>
+                        </tr>
+                        <tr>
+                            <td>CKD stage 3–4 (non-dialysis)</td>
+                            <td>0.6–0.8 g/kg/day</td>
+                            <td>With ketoanalogues if &lt;0.6 g/kg/day</td>
+                        </tr>
+                        <tr>
+                            <td>CKD stage 5 (non-dialysis)</td>
+                            <td>0.6–0.8 g/kg/day</td>
+                            <td>May need supplements to meet targets</td>
+                        </tr>
+                        <tr>
+                            <td>Hemodialysis</td>
+                            <td>1.0–1.2 g/kg/day</td>
+                            <td>Higher protein to offset intradialytic losses</td>
+                        </tr>
+                        <tr>
+                            <td>Peritoneal dialysis</td>
+                            <td>1.0–1.2 g/kg/day</td>
+                            <td>Protein losses in dialysate (5–10 g/day)</td>
+                        </tr>
+                        <tr>
+                            <td>Diabetic CKD</td>
+                            <td>0.8–1.0 g/kg/day</td>
+                            <td>Individualize based on glycemic control</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="highlight-box success" style="margin-top:12px;">
+                <h4>💡 Key Point</h4>
+                <p style="margin:0;">
+                    <strong>Protein restriction in non-dialysis CKD is not a life sentence.</strong> The goal is <em>modest</em> restriction to reduce uremic toxin generation while preserving nutritional status. For every patient, <strong>monitor serum albumin, weight, and muscle mass</strong> to ensure restriction is not causing harm.
+                </p>
+            </div>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Energy Requirements</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Non-dialysis CKD:</strong> 30–35 kcal/kg/day</li>
+                <li><strong>Dialysis patients:</strong> 35–40 kcal/kg/day (higher energy needs due to catabolic stress)</li>
+                <li><strong>Elderly / frail:</strong> 35–40 kcal/kg/day to prevent weight loss</li>
+                <li><strong>Obese patients:</strong> Individualize; may aim for 25–30 kcal/kg/day with weight loss goals</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Sodium</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Target:</strong> &lt;2 g/day (or &lt;5 g NaCl/day)</li>
+                <li>Assess volume status: edema, blood pressure, weight gain between dialysis sessions</li>
+                <li>Educate on hidden sodium in processed foods, canned goods, and restaurant meals</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Potassium</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Target:</strong> Individualized based on serum K+ and residual renal function</li>
+                <li>Restrict to 2–3 g/day if hyperkalemic or anuric</li>
+                <li>Teach patients about high-K+ foods: bananas, oranges, potatoes, tomatoes, leafy greens</li>
+                <li>Boiling vegetables leaches K+—use this cooking technique</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Phosphorus</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Target:</strong> 800–1000 mg/day (or 10–12 mg/g protein intake)</li>
+                <li>Limit high-phosphorus foods: dairy, nuts, beans, whole grains, processed meats</li>
+                <li><strong>Phosphate binders:</strong> Calcium acetate, sevelamer, lanthanum carbonate—take with meals</li>
+                <li>Consider <strong>phosphate-to-protein ratio</strong> when counseling (e.g., egg whites are low-P, high-protein)</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Calcium</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Target:</strong> 800–1000 mg/day from diet + supplements</li>
+                <li>Avoid excessive calcium supplementation (risk of vascular calcification)</li>
+                <li>Monitor serum calcium, PTH, and alkaline phosphatase</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:24px;">Fluid Management</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Non-dialysis CKD:</strong> 1.5–2 L/day (adjust for urine output and volume status)</li>
+                <li><strong>Dialysis patients:</strong> 500–800 mL + urine output (to limit interdialytic weight gain)</li>
+                <li>Assess using: daily weights, BP, edema, JVP, pulmonary auscultation</li>
+            </ul>
+
+            <div class="emergency-box" style="margin-top:24px;">
+                <h4>🚨 Nephrology Emergency: Refeeding Syndrome</h4>
+                <p>
+                    When you start aggressive nutritional support in a severely malnourished CKD patient, beware of <strong>refeeding syndrome</strong>—a rapid shift in electrolytes (↓ phosphate, ↓ potassium, ↓ magnesium) that can precipitate arrhythmias and respiratory failure. <strong>Monitor electrolytes daily and replete cautiously.</strong> Start nutrition at 50% of target and advance slowly.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 11. SPECIAL POPULATIONS ===== -->
+        <h2 class="section-title">11. Special Populations</h2>
+
+        <div class="card">
+            <h3 class="section-title-sub">Diabetic CKD</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li>Protein restriction (0.8–1.0 g/kg/day) with attention to glycemic control</li>
+                <li>Carbohydrate counting: consistent carbohydrate intake to match insulin/medications</li>
+                <li>Consider SGLT2 inhibitors (renoprotective, but monitor for euglycemic DKA)</li>
+                <li>Monitor for gastroparesis (common in diabetes → affects nutrition absorption)</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:20px;">Elderly CKD Patients</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li>Higher protein target (1.0–1.2 g/kg/day) to prevent sarcopenia</li>
+                <li>Simplified meal plans; address dentition and swallowing issues</li>
+                <li>Screen for depression and social isolation</li>
+                <li>Consider oral nutritional supplements (e.g., Nepro, Suplena) to boost intake</li>
+            </ul>
+
+            <h3 class="section-title-sub" style="margin-top:20px;">Pregnancy and CKD</h3>
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li>Protein intake: 1.2–1.5 g/kg/day (higher fetal demand)</li>
+                <li>Calcium and vitamin D supplementation to support fetal bone development</li>
+                <li>Close monitoring of volume status, BP, and electrolytes</li>
+                <li>Multidisciplinary team: nephrology, obstetrics, dietitian</li>
+            </ul>
+        </div>
+
+        <!-- ===== 12. COMPLICATIONS ===== -->
+        <h2 class="section-title">12. Complications of Malnutrition in CKD</h2>
+
+        <div class="card">
+            <ul style="padding-left:22px; line-height:1.9;">
+                <li><strong>Increased mortality:</strong> PEW is an independent predictor of all-cause and cardiovascular mortality.</li>
+                <li><strong>Reduced quality of life:</strong> Fatigue, weakness, and functional decline limit daily activities.</li>
+                <li><strong>Infection risk:</strong> Malnutrition impairs immune function, increasing susceptibility to infections.</li>
+                <li><strong>Poor wound healing:</strong> Pressure ulcers and post-surgical wounds heal poorly.</li>
+                <li><strong>Cardiovascular disease:</strong> Malnutrition exacerbates inflammation and vascular calcification.</li>
+                <li><strong>Hospitalization:</strong> Malnourished patients have longer hospital stays and higher readmission rates.</li>
+                <li><strong>Depression and cognitive decline:</strong> Nutritional deficiencies worsen mental health outcomes.</li>
+            </ul>
+        </div>
+
+        <!-- ===== 13. PROGNOSIS ===== -->
+        <h2 class="section-title">13. Prognosis</h2>
+
+        <div class="card">
+            <p>
+                The prognosis of CKD patients with PEW is <strong>significantly worse</strong> than those with preserved nutritional status. However, <strong>nutritional intervention can improve outcomes.</strong>
+            </p>
+            <ul style="padding-left:22px; line-height:1.9; margin-top:8px;">
+                <li>Patients who respond to nutritional therapy with weight gain and albumin improvement have better survival.</li>
+                <li>In dialysis patients, a higher BMI is paradoxically associated with better survival (the "obesity paradox").</li>
+                <li>Early identification and intervention are key—<strong>do not wait for advanced malnutrition to develop.</strong></li>
+            </ul>
+            <div class="highlight-box" style="margin-top:12px;">
+                <h4>📊 Prognostic Tools</h4>
+                <p style="margin:0;">
+                    The <strong>Malnutrition-Inflammation Score (MIS)</strong> and <strong>Subjective Global Assessment (SGA)</strong> are validated tools that predict mortality in CKD. Use them regularly in your clinical practice.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== 14. COMMON PITFALLS ===== -->
+        <h2 class="section-title">14. Common Pitfalls</h2>
+
+        <div class="pitfalls-grid">
+            <div class="pitfall-item">
+                <strong>❌ "Albumin is low, so I will recommend more protein."</strong>
+                <span style="font-size:0.92rem; display:block; margin-top:2px;">Albumin is an acute-phase reactant. If inflammation is driving the low albumin, increasing protein alone will not help. Address the underlying inflammation first.</span>
+            </div>
+            <div class="pitfall-item">
+                <strong>❌ "The patient is overweight, so they can't be malnourished."</strong>
+                <span style="font-size:0.92rem; display:block; margin-top:2px;">Obesity can coexist with protein-energy wasting (sarcopenic obesity). Assess muscle mass and function, not just BMI.</span>
+            </div>
+            <div class="pitfall-item">
+                <strong>❌ "Protein restriction is the most important dietary intervention."</strong>
+                <span style="font-size:0.92rem; display:block; margin-top:2px;">Energy intake is equally important. If calories are insufficient, protein will be used for energy rather than anabolism.</span>
+            </div>
+            <div class="pitfall-item">
+                <strong>❌ "All patients with CKD need the same potassium restriction."</strong>
+                <span style="font-size:0.92rem; display:block; margin-top:2px;">Potassium restriction should be individualized based on serum K+ levels, residual renal function, and medications (e.g., RAAS blockers).</span>
+            </div>
+            <div class="pitfall-item">
+                <strong>❌ "I'll wait for the dietitian to manage nutrition."</strong>
+                <span style="font-size:0.92rem; display:block; margin-top:2px;">The nephrologist must take ownership of nutritional status—it is a core component of CKD care. Collaborate with dietitians, but do not delegate entirely.</span>
+            </div>
+            <div class="pitfall-item">
+                <strong>❌ "The patient is on dialysis, so nutrition is no longer a concern."</strong>
+                <span style="font-size:0.92rem; display:block; margin-top:2px;">Dialysis patients have the highest prevalence of PEW. Dialysis itself is catabolic; nutritional needs are <em>higher</em>, not lower.</span>
+            </div>
+        </div>
+
+        <!-- ===== 15. CLINICAL PEARLS ===== -->
+        <h2 class="section-title">15. Clinical Pearls</h2>
+
+        <div class="pearl">
+            <div class="pearl-title">Pearl 1 — The 3-Day Food Record</div>
+            <p style="margin:4px 0 0;">
+                A <strong>3-day food diary</strong> is far more informative than a single 24-hour recall. Ask patients to record everything they eat and drink for 3 days (including two weekdays and one weekend day). Review it with them—you will uncover patterns, gaps, and misconceptions.
+            </p>
+        </div>
+
+        <div class="pearl">
+            <div class="pearl-title">Pearl 2 — Phosphorus-to-Protein Ratio</div>
+            <p style="margin:4px 0 0;">
+                When counseling dialysis patients, teach them to choose foods with a <strong>low phosphorus-to-protein ratio</strong>. For example, egg whites (low P, high protein) are better than egg yolks (high P). Chicken breast is better than organ meats. This helps maintain protein intake while controlling phosphorus.
+            </p>
+        </div>
+
+        <div class="pearl">
+            <div class="pearl-title">Pearl 3 — Boiling to Reduce Potassium</div>
+            <p style="margin:4px 0 0;">
+                <strong>Boiling vegetables</strong> leaches potassium into the water. Patients with hyperkalemia can boil potatoes, carrots, or leafy greens and discard the water—this reduces potassium content by 40–60% while preserving palatability.
+            </p>
+        </div>
+
+        <div class="pearl">
+            <div class="pearl-title">Pearl 4 — Intradialytic Nutrition</div>
+            <p style="margin:4px 0 0;">
+                For hemodialysis patients, consider <strong>intradialytic oral nutrition supplements</strong> or even <strong>intradialytic parenteral nutrition (IDPN)</strong> for severely malnourished patients who cannot meet oral targets. The dialysis session is an opportunity to deliver nutrition in a controlled setting.
+            </p>
+        </div>
+
+        <div class="pearl">
+            <div class="pearl-title">Pearl 5 — The Anorexia-Inflammation Connection</div>
+            <p style="margin:4px 0 0;">
+                <strong>Anorexia in CKD is driven by inflammation, not just uremia.</strong> If a patient has poor appetite and elevated CRP, focus on identifying and treating the inflammatory source (e.g., infection, volume overload, poor dialysis adequacy) before assuming it is "just uremic anorexia."
+            </p>
+        </div>
+
+        <!-- ===== 16. STEPWISE ALGORITHM ===== -->
+        <h2 class="section-title">16. Stepwise Clinical Algorithm</h2>
+
+        <div class="algorithm">
+            <div class="algo-step">
+                <div class="num">1</div>
+                <div class="content">
+                    <strong>Screen all CKD patients</strong> for nutritional risk at every visit.<br>
+                    <span class="text-muted">Use SGA, weight trends, and dietary recall.</span>
+                </div>
+            </div>
+            <div class="algo-step">
+                <div class="num">2</div>
+                <div class="content">
+                    <strong>Assess for PEW</strong> using ISRNM criteria (biochemical, body composition, dietary, functional).<br>
+                    <span class="text-muted">Check albumin, prealbumin, CRP, BMI, weight history.</span>
+                </div>
+            </div>
+            <div class="algo-step">
+                <div class="num">3</div>
+                <div class="content">
+                    <strong>Identify and treat reversible causes</strong> of weight loss and anorexia.<br>
+                    <span class="text-muted">Depression, medications, GI issues, infection, volume overload.</span>
+                </div>
+            </div>
+            <div class="algo-step">
+                <div class="num">4</div>
+                <div class="content">
+                    <strong>Set individualized dietary targets</strong> based on CKD stage, dialysis status, and comorbidities.<br>
+                    <span class="text-muted">Protein: 0.6–1.2 g/kg/day; energy: 30–40 kcal/kg/day; sodium &lt;2 g; phosphorus 800–1000 mg.</span>
+                </div>
+            </div>
+            <div class="algo-step">
+                <div class="num">5</div>
+                <div class="content">
+                    <strong>Provide patient-centered education</strong> with practical, culturally appropriate guidance.<br>
+                    <span class="text-muted">Use visual aids, food lists, cooking tips, and involve family members.</span>
+                </div>
+            </div>
+            <div class="algo-step">
+                <div class="num">6</div>
+                <div class="content">
+                    <strong>Monitor closely</strong> and adjust therapy based on response.<br>
+                    <span class="text-muted">Reassess weight, appetite, labs, and functional status at each visit.</span>
+                </div>
+            </div>
+            <div class="algo-step">
+                <div class="num">7</div>
+                <div class="content">
+                    <strong>Consider advanced nutritional support</strong> if oral intake is insufficient.<br>
+                    <span class="text-muted">Oral supplements, enteral feeding, intradialytic nutrition, or IDPN.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 17. TAKE-HOME MESSAGES ===== -->
+        <div class="take-home">
+            <h3>Take-Home Messages</h3>
+            <ul>
+                <li>Malnutrition and PEW are highly prevalent in CKD and are independently associated with mortality.</li>
+                <li>Protein restriction in non-dialysis CKD must be balanced with energy sufficiency and nutritional status monitoring.</li>
+                <li>Dialysis patients have higher protein needs (1.0–1.2 g/kg/day) to offset losses and catabolism.</li>
+                <li>Albumin is a marker of inflammation, not just nutrition—interpret it in the context of CRP.</li>
+                <li>Assess nutritional status using validated tools: SGA, MIS, or GNRI.</li>
+                <li>Individualize potassium, phosphorus, and fluid restrictions based on labs and clinical status.</li>
+                <li>Treat metabolic acidosis (target HCO₃⁻ &gt;22 mEq/L) to reduce muscle catabolism.</li>
+                <li>Involve a renal dietitian early and often—nutrition is a team sport.</li>
+                <li>Always consider the patient's psychosocial context: depression, food access, and family support.</li>
+                <li>Nutritional intervention is not a one-time prescription—it requires ongoing monitoring and adjustment.</li>
+            </ul>
+        </div>
+
+        <!-- ===== 18. REFERENCES ===== -->
+        <h2 class="section-title">18. References &amp; Further Reading</h2>
+
+        <div class="ref-card">
+            <ul>
+                <li><strong>KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD.</strong> Kidney Int Suppl. 2024.</li>
+                <li><strong>Fouque D, et al.</strong> A proposed nomenclature and diagnostic criteria for protein-energy wasting in acute and chronic kidney disease. <em>Kidney Int.</em> 2008;73(4):391-398.</li>
+                <li><strong>Ikizler TA, et al.</strong> Prevention and treatment of protein energy wasting in chronic kidney disease patients: a consensus statement by the International Society of Renal Nutrition and Metabolism. <em>Kidney Int.</em> 2013;84(6):1096-1107.</li>
+                <li><strong>Kistler BM, et al.</strong> The International Society of Renal Nutrition and Metabolism Commentary on the National Kidney Foundation KDOQI Clinical Practice Guidelines for Nutrition in CKD. <em>J Ren Nutr.</em> 2021;31(2):116-126.</li>
+                <li><strong>KDIGO 2023 Clinical Practice Guideline for the Management of Blood Pressure in CKD.</strong> Kidney Int Suppl. 2023.</li>
+                <li><strong>Palmer SC, et al.</strong> Dietary interventions for adults with chronic kidney disease. <em>Cochrane Database Syst Rev.</em> 2019;11:CD011998.</li>
+                <li><strong>Carrero JJ, et al.</strong> Etiology of the protein-energy wasting syndrome in chronic kidney disease: a consensus statement from the International Society of Renal Nutrition and Metabolism (ISRNM). <em>J Ren Nutr.</em> 2019;29(5):397-407.</li>
+            </ul>
+        </div>
+
+    </div><!-- end container -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">Dr. Hamid Fazal's Clinical Nephrology &amp; Kidney Medicine Series</div>
+            <div class="footer-tagline">Understanding Kidney Disease Through Clinical Reasoning, Evidence, and Compassionate Care</div>
+            <div style="margin-top:10px; opacity:0.5; font-size:0.75rem;">
+                &copy; 2026 Dr. Hamid Fazal &bull; All rights reserved &bull; GitHub Pages
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
